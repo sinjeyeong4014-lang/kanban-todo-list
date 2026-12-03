@@ -1,0 +1,28 @@
+.todo-header {
+  height: 90px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 40px;
+
+  background: white;
+  border-bottom: 3px solid #dce4f0;
+}
+
+.todo-header h1 {
+  margin: 0;
+
+  color: #245dcc;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.todo-header p {
+  margin: 0;
+
+  color: #172b4d;
+  font-size: 1rem;
+  font-weight: 600;
+}
