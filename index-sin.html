@@ -9,46 +9,59 @@
   </head>
   <body>
     <section>
-      <div>
-        <h2>나의 작업 대시보드</h2>
-        <p>해야 할 일부터 완료한 일까지, 작업의 흐름을 한눈에 확인하세요.</p>
+      <div class="dashboard-header">
+        <h2 class="dashboard-title">나의 작업 대시보드</h2>
+        <p class="dashboard-subtitle">
+          해야 할 일부터 완료한 일까지, 작업의 흐름을 한눈에 확인하세요.
+        </p>
       </div>
-      <article>
-        <ul>
-          <li>
-            <span>전체 일정</span>
-            <strong>9</strong>
-            <span>모든 작업</span>
+
+      <article class="task-stats">
+        <ul class="task-stats__list">
+          <li class="stat-card">
+            <span class="stat-card__label">전체 일정</span>
+            <strong class="stat-card__value">9</strong>
+            <span class="stat-card__desc">모든 작업</span>
           </li>
-          <li>
-            <span>진행 예정</span>
-            <strong>4</strong>
-            <span>시작을 기다려요</span>
+          <li class="stat-card">
+            <span class="stat-card__label">진행 예정</span>
+            <strong class="stat-card__value">4</strong>
+            <span class="stat-card__desc">시작을 기다려요</span>
           </li>
-          <li>
-            <span>진행 중</span>
-            <strong>3</strong>
-            <span>현재 진행 중</span>
+          <li class="stat-card">
+            <span class="stat-card__label">진행 중</span>
+            <strong class="stat-card__value">3</strong>
+            <span class="stat-card__desc">현재 진행 중</span>
           </li>
-          <li>
-            <span>완료</span>
-            <strong>2</strong>
-            <span>잘 해냈어요</span>
+          <li class="stat-card">
+            <span class="stat-card__label">완료</span>
+            <strong class="stat-card__value">2</strong>
+            <span class="stat-card__desc">잘 해냈어요</span>
           </li>
         </ul>
       </article>
-      <div>
-        <figure>
-          <span>함께 성장하는중</span>
-          <svg></svg>
-          <span>LV.1 아기 고양이</span>
+      <div class="pet-progress">
+        <figure class="pet-progress__character">
+          <span class="pet-progress__badge">함께 성장하는중</span>
+          <svg class="pet-progress__avatar"></svg>
+          <span class="pet-progress__level">LV.1 아기 고양이</span>
         </figure>
-        <article>
-          <span>할 일을 끝낼수록, 고양이도 자라요</span>
-          <span
-            >집사, 우리 이제 시작해볼까냥? 아직 나는 작고 서툴지만 집사랑
-            함께라면 잘할 수 있어!</span
+        <article class="pet-progress__content">
+          <span class="pet-progress__title"
+            >할 일을 끝낼수록, 고양이도 자라요</span
           >
+
+          <div class="pet-progress__meter">
+            <strong class="pet-progress__rate">달성률 22%</strong>
+            <span class="pet-progress__summary">전체 9개 중 2 완료</span>
+            <div class="pet-progress__bar">
+              <div class="pet-progress__bar-fill" style="width: 22%"></div>
+            </div>
+          </div>
+          <span class="pet-progress__message">
+            집사, 우리 이제 시작해볼까냥? 아직 나는 작고 서툴지만 집사랑
+            함께라면 잘할 수 있어!
+          </span>
         </article>
       </div>
     </section>
