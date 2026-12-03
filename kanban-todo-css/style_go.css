@@ -1,0 +1,39 @@
+/* Kanban Board 부분 */
+body {
+  margin: 0 auto;
+  max-width: 1440px;
+  background-color: #eaf1ff;
+  font-family: "Noto Sans KR", sans-serif;
+}
+.kanban-title {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 15px;
+  padding-left: 50px;
+  padding-right: 50px;
+}
+.kanban-title-text {
+  display: flex;
+  align-items: center;
+}
+.kanban-title-label {
+  font-size: 25px;
+  font-weight: 700;
+  color: #172b4d;
+  margin-right: 8px;
+}
+.kanban-title-description {
+  font-size: 12px;
+  font-weight: 400;
+  color: #586a84;
+}
+.kanban-title-description::before {
+  content: "·";
+  margin-right: 3px;
+}
+.total-count {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #586a84;
+}
