@@ -56,12 +56,16 @@
   background-color: #245dcc;
 }
 
+.todo-search-button:focus-within {
+  outline: 1.7px solid #245dcc;
+  outline-offset: 2px;
+}
+
 .search-button-message {
   font-size: 13px;
   font-weight: 500;
   color: #627496;
-  width: 100px;
-  height: 20px;
+  line-height: 20px;
 }
 
 .todo-search-button:hover .search-button-message {
@@ -86,6 +90,11 @@
 
 .todo-add-button:hover {
   background-color: #174dba;
+}
+
+.todo-add-button:focus-within {
+  outline: 1.7px solid #245dcc;
+  outline-offset: 2px;
 }
 
 .add-button-innerDiv {
@@ -125,6 +134,11 @@
   background-color: #d9e5fc;
 }
 
+[class$="wrap"] label,
+select {
+  cursor: pointer;
+}
+
 .category-wrap {
   display: flex;
   align-items: center;
@@ -137,7 +151,6 @@
 }
 
 .todo-category {
-  border: 0px;
   background-color: inherit;
   border: none;
   outline: none;
