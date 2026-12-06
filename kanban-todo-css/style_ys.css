@@ -172,7 +172,7 @@ select {
   border-radius: 7px;
   border: 1px solid #dce4f0;
   padding: 10px 0px 10px 14px;
-  width: 191px;
+  width: 180px;
   height: inherit;
   background-color: #ffffff;
   white-space: nowrap;
@@ -194,7 +194,7 @@ select {
 .sort-wrap {
   display: flex;
   align-items: center;
-  width: 138px;
+  width: 150px;
   height: inherit;
   border-radius: 7px;
   border: 1px solid #dce4f0;
@@ -219,7 +219,7 @@ select {
 .priority-wrap {
   display: flex;
   align-items: center;
-  width: 117px;
+  width: 120px;
   border-radius: 7px;
   border: 1px solid #dce4f0;
   padding: 10px 0px 10px 14px;
@@ -244,7 +244,7 @@ select {
 .priority-select select {
   appearance: none;
   -webkit-appearance: none;
-  padding: 0px 18px 0px 4px;
+  padding: 0px 20px 0px 4px;
 }
 
 .priority-select::after {
@@ -268,7 +268,7 @@ select {
 .category-select select {
   appearance: none;
   -webkit-appearance: none;
-  padding: 0px 22px 0px 4px;
+  padding: 0px 14px 0px 4px;
 }
 
 .category-select::after {
@@ -292,7 +292,7 @@ select {
 .sort-select select {
   appearance: none;
   -webkit-appearance: none;
-  padding: 0px 22px 0px 4px;
+  padding: 0px 15px 0px 4px;
 }
 
 .sort-select::after {
