@@ -1,13 +1,17 @@
+.index-main {
+  background-color: #f5f8fd;
+}
+
 .todo-search-add-filter {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  max-width: 1440px;
-  width: 100%;
+  width: calc(100% - 100px);
+  max-width: 1340px;
   height: 144px;
-  padding: 0px 50px 15px;
+  margin: 0 auto;
+  padding: 0px 0px 15px;
   gap: 12px;
-  margin-bottom: 32px;
   box-sizing: border-box;
   background-color: #f5f8fd;
 }
@@ -37,7 +41,7 @@
   border: 0px;
   outline: none;
   width: 100%;
-  min-width: 200px;
+  min-width: 172px;
   height: 46px;
   font-size: 13px;
   color: #586a84;
@@ -50,6 +54,9 @@
   border: 1px solid #627496;
   border-radius: 7px;
   flex-shrink: 0;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .todo-search-button:hover {
@@ -86,10 +93,21 @@
   font-size: 13px;
   border-radius: 7px;
   flex: 6.6 6.6 0;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .todo-add-button:hover {
   background-color: #174dba;
+}
+
+.todo-add-button:hover .add-message {
+  color: #f0f0f0;
+}
+
+.todo-add-button:hover .add-icon {
+  color: #f0f0f0;
 }
 
 .todo-add-button:focus-within {
@@ -117,13 +135,22 @@
   display: flex;
   flex-direction: row;
   justify-content: start;
+  height: 40px;
   gap: 10px;
   font-size: 12px;
   font-weight: 500;
+  color: #172b4d;
+}
+
+.second-line select {
+  color: #172b4d;
 }
 
 [class$="wrap"] {
   position: relative;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 [class$="wrap"]:hover {
@@ -142,12 +169,15 @@ select {
 .category-wrap {
   display: flex;
   align-items: center;
-  gap: 4px;
   border-radius: 7px;
   border: 1px solid #dce4f0;
-  padding: 10px 14px;
+  padding: 10px 0px 10px 14px;
+  width: 191px;
+  height: inherit;
   background-color: #ffffff;
   white-space: nowrap;
+  position: relative;
+  flex-shrink: 0;
 }
 
 .todo-category {
@@ -164,12 +194,15 @@ select {
 .sort-wrap {
   display: flex;
   align-items: center;
-  gap: 4px;
+  width: 138px;
+  height: inherit;
   border-radius: 7px;
   border: 1px solid #dce4f0;
-  padding: 10px 14px;
+  padding: 10px 0px 10px 14px;
   background-color: #ffffff;
   white-space: nowrap;
+  position: relative;
+  flex-shrink: 0;
 }
 
 .sort-wrap select {
@@ -186,18 +219,102 @@ select {
 .priority-wrap {
   display: flex;
   align-items: center;
-  gap: 4px;
+  width: 117px;
   border-radius: 7px;
   border: 1px solid #dce4f0;
-  padding: 10px 14px;
+  padding: 10px 0px 10px 14px;
   background-color: #ffffff;
   white-space: nowrap;
+  position: relative;
+  flex-shrink: 0;
 }
 
 .todo-priority {
   border: 0px;
   background-color: inherit;
   outline: none;
+}
+
+/*쉐브론 아이콘 구현*/
+
+.priority-select {
+  display: flex;
+}
+
+.priority-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0px 18px 0px 4px;
+}
+
+.priority-select::after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  right: 0px;
+  width: 6px;
+  height: 6px;
+  line-height: 10px;
+  border-right: 1px solid #586a84;
+  border-bottom: 1px solid #586a84;
+  transform: translateX(-14px) translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.category-select {
+  display: flex;
+}
+
+.category-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0px 22px 0px 4px;
+}
+
+.category-select::after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  right: 0px;
+  width: 6px;
+  height: 6px;
+  line-height: 10px;
+  border-right: 1px solid #586a84;
+  border-bottom: 1px solid #586a84;
+  transform: translateX(-14px) translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.sort-select {
+  display: flex;
+}
+
+.sort-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0px 22px 0px 4px;
+}
+
+.sort-select::after {
+  position: absolute;
+  content: "";
+  top: 50%;
+  right: 0px;
+  width: 6px;
+  height: 6px;
+  line-height: 10px;
+  border-right: 1px solid #586a84;
+  border-bottom: 1px solid #586a84;
+  transform: translateX(-14px) translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.filter-reset-btn {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  justify-self: center;
+  position: relative;
 }
 
 .third-line {
@@ -208,4 +325,9 @@ select {
   font-size: 12px;
   font-weight: 400;
   color: #586a84;
+}
+
+.third-line p {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
