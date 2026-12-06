@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link rel="stylesheet" href="./kanban-todo-css/reset.css" />
-    <link rel="stylesheet" href="kanban-todo-css/style_ys.css"
+    <link rel="stylesheet" href="./kanban-todo-css/style_ys.css" />
   </head>
   <body>
     <main class="index-main">
       <section class="todo-search-add-filter">
         <div class="first-line">
-          <form class="todo-search-form">
+          <form id="todo-search-form" class="todo-search-form">
             <svg
               class="search-icon"
               aria-hidden="true"
@@ -127,8 +127,12 @@
             <label for="todo-sort">정렬:</label>
             <div class="sort-select">
               <select id="todo-sort" name="todo-sort" class="todo-sort">
-                <option value="1">최근 등록순</option>
-                <option value="2">오래된 순</option>
+                <option value="createdAt-desc">최근 등록순</option>
+                <option value="createdAt-asc">오래된 등록순</option>
+                <option value="updatedAt-desc">최근 수정순</option>
+                <option value="updatedAt-asc">오래된 수정순</option>
+                <option value="priority-desc">우선순위 높은순</option>
+                <option value="priority-asc">우선순위 낮은순</option>
               </select>
             </div>
           </div>
