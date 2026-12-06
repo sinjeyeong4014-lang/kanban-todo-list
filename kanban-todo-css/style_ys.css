@@ -2,7 +2,7 @@
   background-color: #f5f8fd;
 }
 
-.todo-search-add-filter {
+.todo-search-add-filter-pc {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -16,7 +16,7 @@
   background-color: #f5f8fd;
 }
 
-.first-line {
+.pc-first-line {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -131,7 +131,7 @@
   line-height: 20px;
 }
 
-.second-line {
+.pc-second-line {
   display: flex;
   flex-direction: row;
   justify-content: start;
@@ -142,7 +142,7 @@
   color: #172b4d;
 }
 
-.second-line select {
+.pc-second-line select {
   color: #172b4d;
 }
 
@@ -330,4 +330,173 @@ select {
 .third-line p {
   flex-wrap: nowrap;
   flex-shrink: 0;
+}
+
+.todo-search-add-filter-mobile {
+  display: none;
+}
+
+/*모바일 구현*/
+@media (max-width: 767px) {
+  .todo-search-add-filter-pc {
+    display: none;
+  }
+
+  .todo-search-add-filter-mobile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 707px;
+    min-width: 260px;
+    width: calc(100% - 60px);
+    height: 297px;
+    padding: 0px 0px 10px;
+    margin: 0 auto;
+    gap: 10px;
+    box-sizing: border-box;
+    background-color: #f5f8fd;
+  }
+
+  .search-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .todo-search-form {
+    flex: none;
+    width: 100%;
+    height: 46px;
+  }
+
+  .search-input {
+    height: 44px;
+  }
+
+  .todo-search-button {
+    width: 100%;
+    height: 46px;
+    font-size: 13px;
+  }
+
+  .filter-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 12px;
+    gap: 10px;
+  }
+
+  .filter-first-line {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height: 40px;
+    gap: 8px;
+  }
+
+  .filter-second-line {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    height: 40px;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .mb-reset-btn {
+    background-color: #ffffff;
+    border-radius: 7px;
+    border: 1px solid #dce4f0;
+    padding: 10px 14px 10px 14px;
+    width: 90px;
+    height: 40px;
+    font-weight: 400;
+    flex-shrink: 0;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .mb-reset-btn:hover {
+    background-color: #eaf1ff;
+  }
+
+  .category-wrap {
+    flex: 1;
+  }
+
+  .category-select select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0px 35px 0px 4px;
+  }
+
+  .priority-wrap {
+    flex: 1;
+    margin-right: 0px;
+  }
+
+  .priority-select select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0px 45px 0px 4px;
+  }
+
+  .sort-wrap {
+    flex: 1;
+    margin-right: 0px;
+  }
+
+  .sort-select select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0px 5px 0px 4px;
+  }
+
+  .todo-add-button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 100%;
+    max-width: none;
+    min-width: 0px;
+    height: 47px;
+  }
+
+  .category-wrap select,
+  .priority-wrap select {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    padding: 0px 0px 0px 65px;
+  }
+
+  .sort-wrap select {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    padding: 0px 0px 0px 43px;
+  }
+
+  .add-message {
+    display: flex;
+    align-self: center;
+  }
+
+  .todo-category {
+    height: 40px;
+  }
 }
