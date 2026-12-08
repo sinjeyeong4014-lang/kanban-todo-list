@@ -119,7 +119,7 @@ detailEditButton.addEventListener("click", () => {
   todoModal.classList.add("is-open");
 });
 
-modalSubmitButton.addEventListener("click", () => {
+modalSubmitButton.addEventListener("click", async () => {
   const title = titleInput.value.trim();
   const description = descriptionInput.value.trim();
   const category = categorySelect.value;
@@ -131,27 +131,18 @@ modalSubmitButton.addEventListener("click", () => {
     return;
   }
 
-  if (isEditMode) {
-    selectedTodo.title = title;
-    selectedTodo.description = description;
-    selectedTodo.category = category;
-    selectedTodo.priority = priority;
-    selectedTodo.updatedAt = new Date().toISOString();
-  } else {
-    const newTodo = createTodo(
-      title,
-      description,
-      category,
-      priority,
-      selectedTodoStatus,
-    );
+  const fields = { title, description, category, priority };
+  modalSubmitButton.disabled = true;
 
-    todos.push(newTodo);
+  let saved;
+  if (isEditMode) {
+    saved = await saveTodoChange("edit", selectedTodo, fields);
+  } else {
+    saved = await saveTodoChange("add", { ...fields, status: selectedTodoStatus });
   }
 
-  saveTodos(todos);
-
-  update();
+  modalSubmitButton.disabled = false;
+  if (!saved) return;
 
   todoModal.classList.remove("is-open");
 

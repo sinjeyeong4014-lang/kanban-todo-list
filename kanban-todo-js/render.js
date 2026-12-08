@@ -52,11 +52,7 @@ function createTodoCard(todo) {
   cardDeleteButton.textContent = "삭제";
 
   cardDeleteButton.addEventListener("click", () => {
-    todos = todos.filter((item) => item.id !== todo.id);
-
-    saveTodos(todos);
-
-    update();
+    saveTodoChange("delete", todo);
   });
 
   cardBadges.append(cardCategory, cardPriority);
@@ -193,13 +189,10 @@ function createTodoCard(todo) {
       const selectedStatus = option.dataset.status;
       const now = new Date().toISOString();
 
-      todo.status = selectedStatus;
-      todo.updatedAt = now;
-      todo.completedAt = selectedStatus === "done" ? now : null;
-
-      saveTodos(todos);
-
-      update();
+      saveTodoChange("edit", todo, {
+        status: selectedStatus,
+        completedAt: selectedStatus === "done" ? now : null,
+      });
 
       cardStatusDropdown.classList.remove("is-open");
     });
@@ -270,16 +263,12 @@ const deleteConfirmButton = document.querySelector(".delete-btn");
 deleteConfirmButton.addEventListener("click", () => {
   if (!selectedTodo) return;
 
-  todos = todos.filter((todo) => todo.id !== selectedTodo.id);
-
-  saveTodos(todos);
+  saveTodoChange("delete", selectedTodo);
 
   selectedTodo = null;
 
   deleteModal.classList.remove("is-open");
   document.querySelector("#detail-modal").classList.remove("is-open");
-
-  update();
 });
 
 deleteModal.addEventListener("click", (event) => {
