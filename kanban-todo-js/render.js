@@ -9,6 +9,27 @@ function formatDate(dateString) {
   return date.toLocaleDateString("ko-KR");
 }
 
+function closeStatusDropdown(dropdown) {
+  dropdown.classList.remove("is-open");
+  const button = dropdown.querySelector(".todo-card-status-button");
+  button.setAttribute("aria-expanded", "false");
+}
+
+// 다른 카드 눌렀을때 기존에 열려있던 메뉴부터 닫기
+function closeDropdownOnOutsideClick(event) {
+  const openDropdown = document.querySelector(
+    ".todo-card-status-dropdown.is-open",
+  );
+  if (!openDropdown) return;
+
+  const cardBottom = openDropdown.closest(".todo-card-bottom");
+  if (!cardBottom.contains(event.target)) {
+    closeStatusDropdown(openDropdown);
+  }
+}
+
+document.addEventListener("click", closeDropdownOnOutsideClick, { capture: true });
+
 //카드 추가
 function createTodoCard(todo) {
   const card = document.createElement("article");
@@ -195,8 +216,7 @@ function createTodoCard(todo) {
         completedAt: selectedStatus === "done" ? now : null,
       });
 
-      cardStatusDropdown.classList.remove("is-open");
-      cardStatusButton.setAttribute("aria-expanded", "false");
+      closeStatusDropdown(cardStatusDropdown);
     });
   });
 
