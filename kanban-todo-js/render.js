@@ -9,6 +9,27 @@ function formatDate(dateString) {
   return date.toLocaleDateString("ko-KR");
 }
 
+function closeStatusDropdown(dropdown) {
+  dropdown.classList.remove("is-open");
+  const button = dropdown.querySelector(".todo-card-status-button");
+  button.setAttribute("aria-expanded", "false");
+}
+
+// 다른 카드 눌렀을때 기존에 열려있던 메뉴부터 닫기
+function closeDropdownOnOutsideClick(event) {
+  const openDropdown = document.querySelector(
+    ".todo-card-status-dropdown.is-open",
+  );
+  if (!openDropdown) return;
+
+  const cardBottom = openDropdown.closest(".todo-card-bottom");
+  if (!cardBottom.contains(event.target)) {
+    closeStatusDropdown(openDropdown);
+  }
+}
+
+document.addEventListener("click", closeDropdownOnOutsideClick, { capture: true });
+
 //카드 추가
 function createTodoCard(todo) {
   const card = document.createElement("article");
@@ -52,11 +73,7 @@ function createTodoCard(todo) {
   cardDeleteButton.textContent = "삭제";
 
   cardDeleteButton.addEventListener("click", () => {
-    todos = todos.filter((item) => item.id !== todo.id);
-
-    saveTodos(todos);
-
-    update();
+    saveTodoChange("delete", todo);
   });
 
   cardBadges.append(cardCategory, cardPriority);
@@ -154,6 +171,7 @@ function createTodoCard(todo) {
   cardStatusButton.className = "todo-card-status-button";
   cardStatusButton.type = "button";
   cardStatusButton.textContent = "변경";
+  cardStatusButton.setAttribute("aria-expanded", "false");
 
   const cardStatusArrow = document.createElement("span");
   cardStatusArrow.className = "todo-card-status-arrow";
@@ -193,15 +211,12 @@ function createTodoCard(todo) {
       const selectedStatus = option.dataset.status;
       const now = new Date().toISOString();
 
-      todo.status = selectedStatus;
-      todo.updatedAt = now;
-      todo.completedAt = selectedStatus === "done" ? now : null;
+      saveTodoChange("edit", todo, {
+        status: selectedStatus,
+        completedAt: selectedStatus === "done" ? now : null,
+      });
 
-      saveTodos(todos);
-
-      update();
-
-      cardStatusDropdown.classList.remove("is-open");
+      closeStatusDropdown(cardStatusDropdown);
     });
   });
 
@@ -209,8 +224,12 @@ function createTodoCard(todo) {
 
   card.append(cardBottom);
 
-  cardStatusButton.addEventListener("click", () => {
-    cardStatusDropdown.classList.toggle("is-open");
+  cardBottom.addEventListener("click", (event) => {
+    // 상태 선택할때 드롭다운이 다시 열리지 않게
+    if (cardStatusOptions.contains(event.target)) return;
+
+    const isOpen = cardStatusDropdown.classList.toggle("is-open");
+    cardStatusButton.setAttribute("aria-expanded", String(isOpen));
   });
 
   return card;
@@ -270,16 +289,12 @@ const deleteConfirmButton = document.querySelector(".delete-btn");
 deleteConfirmButton.addEventListener("click", () => {
   if (!selectedTodo) return;
 
-  todos = todos.filter((todo) => todo.id !== selectedTodo.id);
-
-  saveTodos(todos);
+  saveTodoChange("delete", selectedTodo);
 
   selectedTodo = null;
 
   deleteModal.classList.remove("is-open");
   document.querySelector("#detail-modal").classList.remove("is-open");
-
-  update();
 });
 
 deleteModal.addEventListener("click", (event) => {
