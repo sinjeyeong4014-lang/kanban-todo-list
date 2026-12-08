@@ -150,6 +150,7 @@ function createTodoCard(todo) {
   cardStatusButton.className = "todo-card-status-button";
   cardStatusButton.type = "button";
   cardStatusButton.textContent = "변경";
+  cardStatusButton.setAttribute("aria-expanded", "false");
 
   const cardStatusArrow = document.createElement("span");
   cardStatusArrow.className = "todo-card-status-arrow";
@@ -195,6 +196,7 @@ function createTodoCard(todo) {
       });
 
       cardStatusDropdown.classList.remove("is-open");
+      cardStatusButton.setAttribute("aria-expanded", "false");
     });
   });
 
@@ -202,8 +204,12 @@ function createTodoCard(todo) {
 
   card.append(cardBottom);
 
-  cardStatusButton.addEventListener("click", () => {
-    cardStatusDropdown.classList.toggle("is-open");
+  cardBottom.addEventListener("click", (event) => {
+    // 상태 선택할때 드롭다운이 다시 열리지 않게
+    if (cardStatusOptions.contains(event.target)) return;
+
+    const isOpen = cardStatusDropdown.classList.toggle("is-open");
+    cardStatusButton.setAttribute("aria-expanded", String(isOpen));
   });
 
   return card;
