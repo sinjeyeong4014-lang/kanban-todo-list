@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./kanban-todo-css/reset.css" />
+    <link rel="stylesheet" href="./kanban-todo-css/style.css" />
+    <script src="./kanban-todo-js/storage.js" defer></script>
+    <script src="./kanban-todo-js/todos.js" defer></script>
+    <script src="./kanban-todo-js/cat.js" defer></script>
+    <script src="./kanban-todo-js/render.js" defer></script>
+    <script src="./kanban-todo-js/query.js" defer></script>
+    <script src="./kanban-todo-js/main.js" defer></script>
+    <title>칸반 투두 리스트</title>
+  </head>
+  <body>
+    <header class="todo-header">
+      <h1 class="title">TODO LIST</h1>
+      <p class="subtitle"><span id="user-name"></span> 님의 Todos</p>
+    </header>
+    <main>
+      <section class="dash-name">
+        <div class="dash-head">
+          <h2 class="dash-title">나의 작업 대시보드</h2>
+          <p class="dash-sub">
+            해야 할 일부터 완료한 일까지, 작업의 흐름을 한눈에 확인하세요.
+          </p>
+        </div>
+        <div class="dashboard">
+          <article class="stats">
+            <ul class="stats-list">
+              <li class="stat-card">
+                <span class="stat-label">전체 할 일</span>
+                <strong class="stat-val">0</strong>
+                <span class="stat-desc">모든 작업</span>
+              </li>
+              <li class="stat-card">
+                <span class="stat-label">진행 예정</span>
+                <strong class="stat-val">0</strong>
+                <span class="stat-desc">시작을 기다려요</span>
+              </li>
+              <li class="stat-card">
+                <span class="stat-label">진행 중</span>
+                <strong class="stat-val">0</strong>
+                <span class="stat-desc">현재 진행 중</span>
+              </li>
+              <li class="stat-card">
+                <span class="stat-label">완료</span>
+                <strong class="stat-val">0</strong>
+                <span class="stat-desc">잘 해냈어요</span>
+              </li>
+            </ul>
+          </article>
+
+          <div class="cat">
+            <section>
+              <div>
+                <figure class="cat-char">
+                  <span class="cat-badge">함께 성장하는중</span>
+                  <svg
+                    width="642"
+                    height="512"
+                    viewBox="0 0 642 512"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect width="642" height="512" fill="#FCFEFF" />
+
+                    <path
+                      d="M442 365C476 365 495 340 495 312C495 294 484 285 473 288C462 291 459 304 459 316C459 332 446 338 432 338"
+                      fill="#FCFEFF"
+                      stroke="#3A4F9A"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+
+                    <path
+                      d="M276 292C250 322 246 378 272 406C284 419 304 422 321 422H388C406 422 426 419 438 406C464 378 458 322 432 292"
+                      fill="#FCFEFF"
+                      stroke="#3A4F9A"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+
+                    <path
+                      d="M312 364C315 385 322 408 325 418C328 426 318 433 305 433C292 433 283 425 280 412C277 399 275 384 275 375"
+                      fill="#FCFEFF"
+                      stroke="#3A4F9A"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M397 364C394 385 387 408 384 418C381 426 391 433 404 433C417 433 426 425 429 412C432 399 434 384 434 375"
+                      fill="#FCFEFF"
+                      stroke="#3A4F9A"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M303 423V431M406 423V431"
+                      stroke="#3A4F9A"
+                      stroke-width="8"
+                      stroke-linecap="round"
+                    />
+
+                    <path
+                      d="M242 156C236 122 242 74 256 64C270 54 302 74 322 93C344 87 368 88 389 96C411 77 444 65 456 76C468 87 470 135 462 168C478 192 482 226 468 256C452 290 406 308 354 306C302 304 254 282 238 246C224 214 228 180 242 156Z"
+                      fill="#FCFEFF"
+                      stroke="#3A4F9A"
+                      stroke-width="11"
+                      stroke-linejoin="round"
+                    />
+
+                    <path
+                      d="M261 134C259 114 261 90 267 86C273 82 292 94 303 105C287 113 273 123 261 134Z"
+                      fill="#7D9DEB"
+                    />
+
+                    <ellipse cx="296" cy="212" rx="13" ry="15" fill="#3A4F9A" />
+                    <ellipse cx="412" cy="220" rx="13" ry="15" fill="#3A4F9A" />
+
+                    <path
+                      d="M348 228C348 224 358 224 358 228C358 232 353 235 353 235C353 235 348 232 348 228Z"
+                      fill="#3A4F9A"
+                      stroke="#3A4F9A"
+                      stroke-width="4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M334 236C334 244 348 247 353 237C358 247 372 244 372 236"
+                      stroke="#3A4F9A"
+                      stroke-width="9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+
+                    <ellipse cx="272" cy="238" rx="20" ry="17" fill="#F9E2EB" />
+                    <path
+                      d="M267 233L263 243M279 234L275 244"
+                      stroke="#D19EBC"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                    />
+                    <ellipse cx="436" cy="246" rx="20" ry="17" fill="#F9E2EB" />
+                    <path
+                      d="M431 241L427 251M443 242L439 252"
+                      stroke="#D19EBC"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                    />
+
+                    <path
+                      d="M214 114L202 92"
+                      stroke="#7D9DEB"
+                      stroke-width="12"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M196 135L174 121"
+                      stroke="#7D9DEB"
+                      stroke-width="12"
+                      stroke-linecap="round"
+                    />
+
+                    <path
+                      d="M506 164C504 152 514 144 522 151C526 154 528 159 528 159C528 159 533 155 538 156C547 158 551 169 543 179C536 188 521 195 516 197C513 191 508 176 506 164Z"
+                      stroke="#7D9DEB"
+                      stroke-width="10"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+
+                  <span class="cat-lv">LV.1 아기 고양이</span>
+                </figure>
+              </div>
+
+              <div class="cat-meter-mobile">
+                <span class="cat-rate">달성률 22%</span>
+                <span class="cat-sum">전체 9개 중 2 완료</span>
+              </div>
+            </section>
+
+            <article class="cat-body">
+              <span class="cat-title">할 일을 끝낼수록, 고양이도 자라요</span>
+              <span class="cat-titles">할 일을 끝내면, 고양이도 쑥쑥!</span>
+              <div class="cat-meter">
+                <span class="cat-rate">달성률 22%</span>
+                <span class="cat-sum">전체 9개 중 2 완료</span>
+                <div class="cat-bar">
+                  <div class="cat-bar-fill" style="width: 22%"></div>
+                </div>
+              </div>
+              <span class="cat-up"
+                >할 일 1개만 더 완료하면 LV.2로 성장해요!</span
+              >
+              <span class="cat-msg">
+                집사, 우리 이제 시작해볼까냥? 아직 나는 작고 서툴지만 집사랑
+                함께라면 잘할 수 있어!
+              </span>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="todo-search-add-filter-pc">
+        <div class="pc-first-line">
+          <form id="todo-search-form" class="todo-search-form">
+            <svg
+              class="search-icon"
+              aria-hidden="true"
+              width="15"
+              height="15"
+              viewBox="0 0 15 15"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                opacity="0.5"
+                d="M11.0086 9.69676C11.9163 8.45791 12.3229 6.92194 12.1469 5.39615C11.971 3.87036 11.2255 2.46727 10.0596 1.4676C8.89374 0.467925 7.39345 -0.0546141 5.8589 0.00452304C4.32436 0.0636602 2.86872 0.700112 1.78321 1.78655C0.697708 2.87298 0.0623867 4.32928 0.00435596 5.86409C-0.0536748 7.39889 0.469864 8.89902 1.47023 10.0643C2.4706 11.2297 3.87402 11.9743 5.39972 12.1491C6.92542 12.324 8.46088 11.9163 9.69891 11.0075H9.69798C9.72548 11.045 9.7561 11.081 9.78985 11.1153L13.3991 14.7251C13.5749 14.901 13.8133 14.9999 14.062 15C14.3107 15.0001 14.5492 14.9014 14.7251 14.7256C14.901 14.5498 14.9999 14.3113 15 14.0625C15.0001 13.8138 14.9014 13.5753 14.7256 13.3993L11.1164 9.78959C11.0829 9.75564 11.0468 9.72523 11.0086 9.69676ZM11.2504 6.09264C11.2504 6.76984 11.1171 7.44041 10.8579 8.06606C10.5988 8.69171 10.219 9.26019 9.74024 9.73904C9.26146 10.2179 8.69306 10.5977 8.0675 10.8569C7.44194 11.116 6.77147 11.2494 6.09436 11.2494C5.41726 11.2494 4.74679 11.116 4.12123 10.8569C3.49566 10.5977 2.92726 10.2179 2.44848 9.73904C1.9697 9.26019 1.5899 8.69171 1.33079 8.06606C1.07167 7.44041 0.938307 6.76984 0.938307 6.09264C0.938307 4.72498 1.48153 3.41333 2.44848 2.44625C3.41543 1.47916 4.72689 0.93586 6.09436 0.93586C7.46183 0.93586 8.7733 1.47916 9.74024 2.44625C10.7072 3.41333 11.2504 4.72498 11.2504 6.09264Z"
+                fill="black"
+              />
+            </svg>
+            <input
+              class="search-input"
+              type="search"
+              placeholder="제목 또는 내용으로 할 일 검색"
+              aria-label="할 일 검색창"
+            />
+          </form>
+          <button
+            class="todo-search-button"
+            type="submit"
+            form="todo-search-form"
+            aria-label="검색하기 버튼"
+          >
+            <p class="search-button-message">검색하기</p>
+          </button>
+          <button
+            class="todo-add-button"
+            type="button"
+            aria-label="할 일 추가 버튼"
+          >
+            <div class="add-button-innerDiv">
+              <svg
+                class="add-icon"
+                aria-hidden="true"
+                width="8"
+                height="8"
+                viewBox="0 0 8 8"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+              >
+                <use xlink:href="#stroke0_81_84" fill="white" />
+                <mask id="stroke1_81_84" fill="white">
+                  <use xlink:href="#stroke0_81_84" />
+                </mask>
+                <path
+                  d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
+                  stroke-width="2"
+                  stroke="currentColor"
+                  mask="url(#stroke1_81_84)"
+                />
+                <defs>
+                  <path
+                    id="stroke0_81_84"
+                    d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                  />
+                </defs>
+              </svg>
+              <p class="add-message">할 일 추가</p>
+            </div>
+          </button>
+        </div>
+        <div class="pc-second-line">
+          <div class="category-wrap">
+            <label for="todo-category">카테고리:</label>
+            <div class="category-select">
+              <select
+                id="todo-category"
+                name="todo-category"
+                class="todo-category"
+              >
+                <option value="all">전체</option>
+                <optgroup label="업무 · 프로젝트">
+                  <option value="planning">기획 · 계획</option>
+                  <option value="design">디자인 · 창작</option>
+                  <option value="development">개발 · 작업</option>
+                </optgroup>
+                <optgroup label="성장 · 자기계발">
+                  <option value="study">공부 · 자기계발</option>
+                  <option value="health">건강 · 자기관리</option>
+                </optgroup>
+                <optgroup label="일상 · 라이프">
+                  <option value="life">생활 · 집안일</option>
+                  <option value="outing">약속 · 외출</option>
+                  <option value="other">기타</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          <div class="priority-wrap">
+            <label for="todo-priority">우선순위:</label>
+            <div class="priority-select">
+              <select
+                id="todo-priority"
+                name="todo-priority"
+                class="todo-priority"
+              >
+                <option value="all">전체</option>
+                <option value="high">높음</option>
+                <option value="medium">중간</option>
+                <option value="low">낮음</option>
+              </select>
+            </div>
+          </div>
+          <div class="sort-wrap">
+            <label for="todo-sort">정렬:</label>
+            <div class="sort-select">
+              <select id="todo-sort" name="todo-sort" class="todo-sort">
+                <option value="createdAt-desc">최근 등록순</option>
+                <option value="createdAt-asc">오래된 등록순</option>
+                <option value="updatedAt-desc">최근 수정순</option>
+                <option value="updatedAt-asc">오래된 수정순</option>
+                <option value="priority-desc">우선순위 높은순</option>
+                <option value="priority-asc">우선순위 낮은순</option>
+              </select>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="filter-reset-btn"
+            aria-label="필터 초기화"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              fill="#627496"
+              class="bi bi-arrow-counterclockwise"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2z"
+              />
+              <path
+                d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="third-line">
+          <p>전체 카테고리</p>
+          <p>·</p>
+          <p>우선순위 전체</p>
+          <p>·</p>
+          <p>최근 등록순</p>
+        </div>
+      </section>
+      <section class="todo-search-add-filter-mobile">
+        <div class="search-area">
+          <form id="m-todo-search-form" class="todo-search-form">
+            <svg
+              class="search-icon"
+              aria-hidden="true"
+              width="15"
+              height="15"
+              viewBox="0 0 15 15"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                opacity="0.5"
+                d="M11.0086 9.69676C11.9163 8.45791 12.3229 6.92194 12.1469 5.39615C11.971 3.87036 11.2255 2.46727 10.0596 1.4676C8.89374 0.467925 7.39345 -0.0546141 5.8589 0.00452304C4.32436 0.0636602 2.86872 0.700112 1.78321 1.78655C0.697708 2.87298 0.0623867 4.32928 0.00435596 5.86409C-0.0536748 7.39889 0.469864 8.89902 1.47023 10.0643C2.4706 11.2297 3.87402 11.9743 5.39972 12.1491C6.92542 12.324 8.46088 11.9163 9.69891 11.0075H9.69798C9.72548 11.045 9.7561 11.081 9.78985 11.1153L13.3991 14.7251C13.5749 14.901 13.8133 14.9999 14.062 15C14.3107 15.0001 14.5492 14.9014 14.7251 14.7256C14.901 14.5498 14.9999 14.3113 15 14.0625C15.0001 13.8138 14.9014 13.5753 14.7256 13.3993L11.1164 9.78959C11.0829 9.75564 11.0468 9.72523 11.0086 9.69676ZM11.2504 6.09264C11.2504 6.76984 11.1171 7.44041 10.8579 8.06606C10.5988 8.69171 10.219 9.26019 9.74024 9.73904C9.26146 10.2179 8.69306 10.5977 8.0675 10.8569C7.44194 11.116 6.77147 11.2494 6.09436 11.2494C5.41726 11.2494 4.74679 11.116 4.12123 10.8569C3.49566 10.5977 2.92726 10.2179 2.44848 9.73904C1.9697 9.26019 1.5899 8.69171 1.33079 8.06606C1.07167 7.44041 0.938307 6.76984 0.938307 6.09264C0.938307 4.72498 1.48153 3.41333 2.44848 2.44625C3.41543 1.47916 4.72689 0.93586 6.09436 0.93586C7.46183 0.93586 8.7733 1.47916 9.74024 2.44625C10.7072 3.41333 11.2504 4.72498 11.2504 6.09264Z"
+                fill="black"
+              />
+            </svg>
+            <input
+              class="search-input"
+              type="search"
+              placeholder="제목 또는 내용으로 할 일 검색"
+              aria-label="할 일 검색창"
+            />
+          </form>
+          <button
+            class="todo-search-button"
+            type="submit"
+            form="m-todo-search-form"
+            aria-label="검색하기 버튼"
+          >
+            <p class="search-button-message">검색하기</p>
+          </button>
+        </div>
+        <div class="filter-area">
+          <div class="filter-first-line">
+            <div class="category-wrap">
+              <label for="m-todo-category">카테고리:</label>
+              <div class="category-select">
+                <select
+                  id="m-todo-category"
+                  name="todo-category"
+                  class="todo-category"
+                >
+                  <option value="all">전체</option>
+                  <optgroup label="업무 · 프로젝트">
+                    <option value="planning">기획 · 계획</option>
+                    <option value="design">디자인 · 창작</option>
+                    <option value="development">개발 · 작업</option>
+                  </optgroup>
+                  <optgroup label="성장 · 자기계발">
+                    <option value="study">공부 · 자기계발</option>
+                    <option value="health">건강 · 자기관리</option>
+                  </optgroup>
+                  <optgroup label="일상 · 라이프">
+                    <option value="life">생활 · 집안일</option>
+                    <option value="outing">약속 · 외출</option>
+                    <option value="other">기타</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+            <button
+              class="mb-reset-btn"
+              type="button"
+              aria-label="필터 초기화 버튼"
+            >
+              필터 초기화
+            </button>
+          </div>
+          <div class="filter-second-line">
+            <div class="priority-wrap">
+              <label for="m-todo-priority">우선순위:</label>
+              <div class="priority-select">
+                <select
+                  id="m-todo-priority"
+                  name="todo-priority"
+                  class="todo-priority"
+                >
+                  <option value="all">전체</option>
+                  <option value="high">높음</option>
+                  <option value="medium">중간</option>
+                  <option value="low">낮음</option>
+                </select>
+              </div>
+            </div>
+            <div class="sort-wrap">
+              <label for="m-todo-sort">정렬:</label>
+              <div class="sort-select">
+                <select id="m-todo-sort" name="todo-sort" class="todo-sort">
+                  <option value="createdAt-desc">최근 등록순</option>
+                  <option value="createdAt-asc">오래된 등록순</option>
+                  <option value="updatedAt-desc">최근 수정순</option>
+                  <option value="updatedAt-asc">오래된 수정순</option>
+                  <option value="priority-desc">우선순위 높은순</option>
+                  <option value="priority-asc">우선순위 낮은순</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="todo-add-button"
+          type="button"
+          aria-label="할 일 추가 버튼"
+        >
+          <div class="add-button-innerDiv">
+            <svg
+              class="add-icon"
+              aria-hidden="true"
+              width="8"
+              height="8"
+              viewBox="0 0 8 8"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <use xlink:href="#m_stroke0_81_84" fill="white" />
+              <mask id="m_stroke1_81_84" fill="white">
+                <use xlink:href="#m_stroke0_81_84" />
+              </mask>
+              <path
+                d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
+                stroke-width="2"
+                stroke="currentColor"
+                mask="url(#m_stroke1_81_84)"
+              />
+              <defs>
+                <path
+                  id="m_stroke0_81_84"
+                  d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                />
+              </defs>
+            </svg>
+            <p class="add-message">할 일 추가</p>
+          </div>
+        </button>
+        <div class="third-line">
+          <p>전체 카테고리</p>
+          <span aria-hidden="true">·</span>
+          <p>우선순위 전체</p>
+          <span aria-hidden="true">·</span>
+          <p>최근 등록순</p>
+        </div>
+      </section>
+      <section id="kanban-board">
+        <div class="kanban-title">
+          <div class="kanban-title-text">
+            <h2 class="kanban-title-label">TODO LIST</h2>
+            <p class="kanban-title-description">
+              변경 버튼으로 상태를 설정할 수 있어요.
+            </p>
+          </div>
+          <span class="total-count">총 0개의 할 일</span>
+        </div>
+        <div class="mobile-tabs" role="tablist" aria-label="할 일 상태 필터">
+          <button
+            type="button"
+            class="mobile-tab-btn is-active"
+            data-status="todo"
+            aria-selected="true"
+          >
+            <span class="mobile-label">진행 예정</span
+            ><span class="mobile-count">0</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-tab-btn"
+            data-status="progress"
+            aria-selected="false"
+          >
+            <span class="mobile-label">진행 중</span
+            ><span class="mobile-count">0</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-tab-btn"
+            data-status="done"
+            aria-selected="false"
+          >
+            <span class="mobile-label">완료</span
+            ><span class="mobile-count">0</span>
+          </button>
+        </div>
+        <section id="kanban-state">
+          <div class="state-todo is-mobile-active">
+            <div class="state-title">
+              <h3 class="state-label">진행 예정</h3>
+              <span class="state-count">0</span>
+            </div>
+            <span class="state-description">TO DO</span>
+            <div class="card-list"></div>
+            <div class="add-container">
+              <button type="button" data-status="todo" class="todo-add">
+                <svg
+                  width="8"
+                  height="8"
+                  viewBox="0 0 8 8"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    fill="#245DCC"
+                  />
+                </svg>
+                할 일 추가
+              </button>
+            </div>
+          </div>
+          <div class="state-in-progress">
+            <div class="state-title">
+              <h3 class="state-label">진행 중</h3>
+              <span class="state-count">0</span>
+            </div>
+            <span class="state-description">IN PROGRESS</span>
+            <div class="card-list"></div>
+            <div class="add-container">
+              <button type="button" data-status="inProgress" class="todo-add">
+                <svg
+                  width="8"
+                  height="8"
+                  viewBox="0 0 8 8"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    fill="#245DCC"
+                  />
+                </svg>
+                할 일 추가
+              </button>
+            </div>
+          </div>
+          <div class="state-done">
+            <div class="state-title">
+              <h3 class="state-label">완료</h3>
+              <span class="state-count">0</span>
+            </div>
+            <span class="state-description">DONE</span>
+            <div class="card-list"></div>
+            <div class="add-container">
+              <button type="button" data-status="done" class="todo-add">
+                <svg
+                  width="8"
+                  height="8"
+                  viewBox="0 0 8 8"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    fill="#245DCC"
+                  />
+                </svg>
+                할 일 추가
+              </button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <section
+      id="todo-modal"
+      class="todo-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <div class="modal-header-left">
+            <h2 id="modal-title">새 할 일 등록</h2>
+            <div class="modal-badges">
+              <div id="modal-status" class="status-badges"></div>
+              <div id="modal-priority" class="priority-badges"></div>
+            </div>
+          </div>
+        </div>
+        <p class="modal-description">
+          새로운 작업을 등록하고 차근차근 시작해 보세요.
+        </p>
+        <div class="modal-forms">
+          <div class="form-group">
+            <div class="label-container">
+              <label for="label-title" class="form-label">제목</label>
+              <p id="label-count" class="label-count">0/50자</p>
+            </div>
+            <input
+              id="label-title"
+              name="label-title"
+              type="text"
+              class="form-input"
+              maxlength="50"
+              placeholder="할 일 제목을 입력하세요"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <div class="label-container">
+              <label for="label-text" class="form-content-label"
+                >상세 내용(선택)</label
+              >
+              <p id="text-count" class="label-count">0/500자</p>
+            </div>
+            <textarea
+              id="label-text"
+              name="label-text"
+              type="text"
+              maxlength="500"
+              placeholder="작업에 필요한 내용을 자유롭게 입력하세요"
+              rows="4"
+            ></textarea>
+          </div>
+          <div class="choice-group">
+            <div class="label-categorys">
+              <label for="label-category" class="choice-label">카테고리</label>
+              <div class="choice-Category">
+                <select id="label-category" name="label-category">
+                  <option value="">카테고리 선택</option>
+                  <optgroup label="업무 · 프로젝트">
+                    <option value="design">디자인 · 창작</option>
+                    <option value="development">개발 · 작업</option>
+                    <option value="planning">기획 · 계획</option>
+                  </optgroup>
+                  <optgroup label="성장 · 자기계발">
+                    <option value="study">공부 · 자기계발</option>
+                    <option value="health">건강 · 자기관리</option>
+                  </optgroup>
+                  <optgroup label="일상 · 라이프">
+                    <option value="life">생활 · 집안일</option>
+                    <option value="outing">약속 · 외출</option>
+                    <option value="other">기타</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+            <div class="label-prioritys">
+              <label for="label-priority" class="choice-label">우선 순위</label>
+              <div class="choice-priority">
+                <select id="label-priority" name="label-priority">
+                  <option value="low">낮음</option>
+                  <option value="medium">중간</option>
+                  <option value="high">높음</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="input-guide">
+            <p class="guide-text">새 할 일은 ‘진행 중’ 상태로 등록됩니다.</p>
+            <p class="guide-required">필수 입력 항목</p>
+          </div>
+        </div>
+        <div class="modal-buttons">
+          <button type="button" class="modal-cancel">취소</button>
+          <button type="button" class="modal-submit">등록</button>
+        </div>
+      </div>
+    </section>
+    <section id="detail-modal" class="detail-modal">
+      <div class="task-detail">
+        <div class="detail-header">
+          <div class="title-wrap">
+            <h2>할 일 상세</h2>
+            <div class="modal-badges">
+              <div id="modal-status" class="status-badges">
+                <svg
+                  width="58"
+                  height="25"
+                  viewBox="0 0 58 25"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect width="58" height="25" rx="5" fill="#F0F3F8" />
+                  <text
+                    id="modal-status-text"
+                    x="28"
+                    y="16"
+                    text-anchor="middle"
+                    fill="#586A84"
+                    font-size="11"
+                  >
+                    진행 중
+                  </text>
+                </svg>
+              </div>
+              <div id="modal-priority" class="priority-badges">
+                <svg
+                  width="49"
+                  height="25"
+                  viewBox="0 0 49 25"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect width="49" height="25" rx="5" fill="#E3F0FF" />
+                  <text
+                    id="modal-priority-text"
+                    x="24.5"
+                    y="16"
+                    text-anchor="middle"
+                    fill="#1A4DAB"
+                    font-size="11"
+                  >
+                    중간
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="detail-desc">작업의 내용과 진행 정보를 확인하세요</p>
+
+        <article class="detail-body">
+          <h3 id="detail-title"></h3>
+          <p id="detail-description"></p>
+        </article>
+        <dl class="meta-list">
+          <div class="meta-row">
+            <div class="meta-item">
+              <dt>카테고리</dt>
+              <dd id="detail-category"></dd>
+            </div>
+          </div>
+          <div class="meta-row">
+            <div class="meta-item">
+              <dt>등록일</dt>
+              <dd id="detail-created-at">2025.06.16 09:30</dd>
+            </div>
+            <div class="meta-item">
+              <dt>완료일</dt>
+              <dd id="detail-completed-at">—</dd>
+            </div>
+          </div>
+        </dl>
+        <div class="detail-actions">
+          <button type="button" class="btn-close">닫기</button>
+          <button type="button" class="btn-delete">삭제</button>
+          <button type="button" class="btn-edit">수정</button>
+        </div>
+      </div>
+    </section>
+    <section class="modal-overlay">
+      <div class="delete-modal">
+        <h2>할 일을 삭제할까요?</h2>
+
+        <p class="warning">삭제된 항목은 복구할 수 없습니다.</p>
+
+        <div class="task-preview">
+          <h3 id="delete-task-title"></h3>
+          <span id="delete-task-info"></span>
+        </div>
+
+        <p class="desc">이 할 일의 상세 내용과 작업 기록도 함께 삭제됩니다.</p>
+        <div class="task-button-group">
+          <button class="cancel-btn">취소</button>
+          <button class="delete-btn">삭제 확인</button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <p class="kanban-check">진행 예정 4개의 할 일을 모두 확인했어요.</p>
+    </footer>
+  </body>
+</html>
