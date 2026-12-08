@@ -565,7 +565,12 @@
           </button>
         </div>
         <section id="kanban-state">
-          <div class="state-todo is-mobile-active">
+          <div
+            id="panel-todo"
+            class="state-todo is-mobile-active"
+            role="tabpanel"
+            aria-labelledby="tab-todo"
+          >
             <div class="state-title">
               <h3 class="state-label">진행 예정</h3>
               <span class="state-count">0</span>
@@ -594,7 +599,12 @@
               </div>
             </div>
           </div>
-          <div class="state-in-progress">
+          <div
+            id="panel-progress"
+            class="state-in-progress"
+            role="tabpanel"
+            aria-labelledby="tab-progress"
+          >
             <div class="state-title">
               <h3 class="state-label">진행 중</h3>
               <span class="state-count">0</span>
@@ -623,7 +633,12 @@
               </div>
             </div>
           </div>
-          <div class="state-done">
+          <div
+            id="panel-done"
+            class="state-done"
+            role="tabpanel"
+            aria-labelledby="tab-done"
+          >
             <div class="state-title">
               <h3 class="state-label">완료</h3>
               <span class="state-count">0</span>

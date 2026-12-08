@@ -6,7 +6,7 @@ const userNameElement = document.querySelector("#user-name");
 userNameElement.textContent = userName || "사용자";
 
 userNameElement.addEventListener("click", () => {
-  window.location.href = "./namepage.html";
+  window.location.href = "./index.html";
 });
 
 const todoAddButtons = document.querySelectorAll(".todo-add-button, .todo-add");
