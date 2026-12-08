@@ -3,9 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>필터검색영역</title>
     <link rel="stylesheet" href="./kanban-todo-css/reset.css" />
     <link rel="stylesheet" href="./kanban-todo-css/style_ys.css" />
+    <script src="./kanban-todo-js/storage.js" defer></script>
+    <script src="./kanban-todo-js/todos.js" defer></script>
+    <script src="./kanban-todo-js/cat.js" defer></script>
+    <script src="./kanban-todo-js/render.js" defer></script>
+    <script src="./kanban-todo-js/query.js" defer></script>
+    <script src="./kanban-todo-js/main.js" defer></script>
   </head>
   <body>
     <main class="index-main">
@@ -92,9 +98,9 @@
               >
                 <option value="all">전체</option>
                 <optgroup label="업무 · 프로젝트">
-                  <option value="plan">기획 · 계획</option>
+                  <option value="planning">기획 · 계획</option>
                   <option value="design">디자인 · 창작</option>
-                  <option value="dev">개발 · 작업</option>
+                  <option value="development">개발 · 작업</option>
                 </optgroup>
                 <optgroup label="성장 · 자기계발">
                   <option value="study">공부 · 자기계발</option>
@@ -103,7 +109,7 @@
                 <optgroup label="일상 · 라이프">
                   <option value="life">생활 · 집안일</option>
                   <option value="outing">약속 · 외출</option>
-                  <option value="etc">기타</option>
+                  <option value="other">기타</option>
                 </optgroup>
               </select>
             </div>
@@ -214,9 +220,9 @@
                 >
                   <option value="all">전체</option>
                   <optgroup label="업무 · 프로젝트">
-                    <option value="plan">기획 · 계획</option>
+                    <option value="planning">기획 · 계획</option>
                     <option value="design">디자인 · 창작</option>
-                    <option value="dev">개발 · 작업</option>
+                    <option value="development">개발 · 작업</option>
                   </optgroup>
                   <optgroup label="성장 · 자기계발">
                     <option value="study">공부 · 자기계발</option>
@@ -225,7 +231,7 @@
                   <optgroup label="일상 · 라이프">
                     <option value="life">생활 · 집안일</option>
                     <option value="outing">약속 · 외출</option>
-                    <option value="etc">기타</option>
+                    <option value="other">기타</option>
                   </optgroup>
                 </select>
               </div>
