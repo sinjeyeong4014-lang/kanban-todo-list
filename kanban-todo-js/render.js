@@ -11,6 +11,7 @@ function formatDate(dateString) {
 
 function closeStatusDropdown(dropdown) {
   dropdown.classList.remove("is-open");
+
   const button = dropdown.querySelector(".todo-card-status-button");
   button.setAttribute("aria-expanded", "false");
 }
@@ -28,9 +29,58 @@ function closeDropdownOnOutsideClick(event) {
   }
 }
 
-document.addEventListener("click", closeDropdownOnOutsideClick, { capture: true });
+document.addEventListener("click", closeDropdownOnOutsideClick, {
+  capture: true,
+});
+
+const detailModal = document.querySelector("#detail-modal");
+const detailCloseButton = document.querySelector(".btn-close");
+
+const detailTitle = document.querySelector("#detail-title");
+const detailDescription = document.querySelector("#detail-description");
+const detailCategory = document.querySelector("#detail-category");
+const modalStatusText = document.querySelector("#modal-status-text");
+const modalPriorityText = document.querySelector("#modal-priority-text");
+const modalPriorityBg = document.querySelector(
+  "#detail-modal #modal-priority rect",
+);
+const detailCreatedAt = document.querySelector("#detail-created-at");
+const detailCompletedAt = document.querySelector("#detail-completed-at");
+
+const deleteModal = document.querySelector(".modal-overlay");
+const deleteTaskTitle = document.querySelector("#delete-task-title");
+const deleteTaskInfo = document.querySelector("#delete-task-info");
+const detailDeleteButton = document.querySelector(".btn-delete");
+const deleteCancelButton = document.querySelector(".cancel-btn");
+const deleteConfirmButton = document.querySelector(".delete-btn");
+
+let selectedTodo = null;
+
+let previousFocus = null;
+
+const statusText = {
+  todo: "진행 예정",
+  inProgress: "진행 중",
+  done: "완료",
+};
+
+const categoryText = {
+  design: "디자인 · 창작",
+  development: "개발 · 작업",
+  planning: "기획 · 계획",
+  study: "공부 · 자기계발",
+  health: "건강 · 자기관리",
+  life: "생활 · 집안일",
+  outing: "약속 · 외출",
+  other: "기타",
+};
+
+function getCategoryText(category) {
+  return categoryText[category] || "기타";
+}
 
 //카드 추가
+
 function createTodoCard(todo) {
   const card = document.createElement("article");
 
@@ -49,31 +99,32 @@ function createTodoCard(todo) {
   const cardPriority = document.createElement("span");
   cardPriority.className = "todo-card-priority";
 
-  const categoryText = {
-    design: "디자인 · 창작",
-    development: "개발 · 작업",
-    planning: "기획 · 계획",
-    study: "공부 · 자기계발",
-    health: "건강 · 자기관리",
-    life: "생활 · 집안일",
-    outing: "약속 · 외출",
-    other: "기타",
-  };
   const priorityText = {
     low: "낮음",
     medium: "중간",
     high: "높음",
   };
 
-  cardCategory.textContent = categoryText[todo.category];
-  cardPriority.textContent = priorityText[todo.priority];
+  cardCategory.textContent = getCategoryText(todo.category);
+  cardPriority.textContent = priorityText[todo.priority] || "낮음";
+  cardPriority.classList.add(`priority-${todo.priority}`);
 
   const cardDeleteButton = document.createElement("button");
   cardDeleteButton.className = "todo-card-delete";
   cardDeleteButton.textContent = "삭제";
 
   cardDeleteButton.addEventListener("click", () => {
-    saveTodoChange("delete", todo);
+    selectedTodo = todo;
+
+    deleteTaskTitle.textContent = selectedTodo.title;
+
+    const category = getCategoryText(selectedTodo.category);
+
+    const status = statusText[selectedTodo.status];
+
+    deleteTaskInfo.textContent = `${category} · ${status}`;
+
+    deleteModal.classList.add("is-open");
   });
 
   cardBadges.append(cardCategory, cardPriority);
@@ -82,6 +133,10 @@ function createTodoCard(todo) {
 
   const cardContent = document.createElement("div");
   cardContent.className = "todo-card-content";
+
+  cardContent.setAttribute("tabindex", "0");
+  cardContent.setAttribute("role", "button");
+  cardContent.setAttribute("aria-label", `${todo.title} 상세 보기`);
 
   const cardTitle = document.createElement("h3");
   cardTitle.className = "todo-card-title";
@@ -94,11 +149,28 @@ function createTodoCard(todo) {
   cardCreatedAt.className = "todo-card-createdAt";
   cardCreatedAt.textContent = `등록일 ${formatDate(todo.createdAt)}`;
 
+  const cardUpdatedAt = document.createElement("p");
+  cardUpdatedAt.className = "todo-card-updatedAt";
+
+  if (todo.updatedAt) {
+    cardUpdatedAt.textContent = `수정일 ${formatDate(todo.updatedAt)}`;
+  }
+
   const cardCompletedAt = document.createElement("p");
   cardCompletedAt.className = "todo-card-completedAt";
-  cardCompletedAt.textContent = `완료일 ${formatDate(todo.completedAt)}`;
 
-  cardDates.append(cardCreatedAt, cardCompletedAt);
+  if (todo.status === "done" && todo.completedAt) {
+    cardCompletedAt.textContent = `완료일 ${formatDate(todo.completedAt)}`;
+  }
+
+  cardDates.append(cardCreatedAt);
+
+  if (todo.updatedAt) {
+    cardDates.append(cardUpdatedAt);
+  }
+  if (todo.status === "done" && todo.completedAt) {
+    cardDates.append(cardCompletedAt);
+  }
 
   cardContent.append(cardTitle, cardDates);
 
@@ -106,47 +178,59 @@ function createTodoCard(todo) {
 
   cardContent.addEventListener("click", () => {
     selectedTodo = todo;
-    const detailModal = document.querySelector("#detail-modal");
-    const detailCloseButton = document.querySelector(".btn-close");
 
-    const detailTitle = document.querySelector("#detail-title");
-    const detailDescription = document.querySelector("#detail-description");
-    const detailCategory = document.querySelector("#detail-category");
-    const modalStatus = document.querySelector("#modal-status");
-    const modalStatusText = document.querySelector("#modal-status-text");
-    const modalPriorityText = document.querySelector("#modal-priority-text");
-    const detailCreatedAt = document.querySelector("#detail-created-at");
-    const detailCompletedAt = document.querySelector("#detail-completed-at");
-
-    detailCloseButton.addEventListener("click", () => {
-      detailModal.classList.remove("is-open");
-    });
+    previousFocus = cardContent;
 
     detailTitle.textContent = todo.title;
     detailDescription.textContent = todo.description;
     detailCreatedAt.textContent = formatDate(todo.createdAt);
     detailCompletedAt.textContent = formatDate(todo.completedAt);
 
-    detailCategory.textContent = categoryText[todo.category] || "기타";
+    detailCategory.textContent = getCategoryText(todo.category);
 
-    const statusText = {
-      todo: "진행 예정",
-      inProgress: "진행 중",
-      done: "완료",
-    };
     modalStatusText.textContent = statusText[todo.status] || todo.status;
 
     modalPriorityText.textContent =
       priorityText[todo.priority] || todo.priority;
 
+    const priorityColors = {
+      high: {
+        bg: "#FCE4E4",
+        text: "#D64545",
+      },
+      medium: {
+        bg: "#FFF0D6",
+        text: "#C78318",
+      },
+      low: {
+        bg: "#E1F3E8",
+        text: "#368653",
+      },
+    };
+
+    const selectedPriority = priorityColors[todo.priority];
+
+    if (selectedPriority) {
+      modalPriorityBg.setAttribute("fill", selectedPriority.bg);
+      modalPriorityText.setAttribute("fill", selectedPriority.text);
+    }
+
+    modalPriorityText.classList.remove(
+      "priority-low",
+      "priority-medium",
+      "priority-high",
+    );
+
+    modalPriorityText.className = `priority-${todo.priority}`;
+
     detailModal.classList.add("is-open");
+    detailCloseButton.focus();
   });
 
-  const detailModal = document.querySelector("#detail-modal");
-
-  detailModal.addEventListener("click", (event) => {
-    if (event.target === detailModal) {
-      detailModal.classList.remove("is-open");
+  cardContent.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      cardContent.click();
     }
   });
 
@@ -155,12 +239,6 @@ function createTodoCard(todo) {
 
   const cardStatus = document.createElement("span");
   cardStatus.className = "todo-card-status";
-
-  const statusText = {
-    todo: "진행 예정",
-    inProgress: "진행 중",
-    done: "완료",
-  };
 
   cardStatus.textContent = statusText[todo.status] || todo.status;
 
@@ -206,17 +284,23 @@ function createTodoCard(todo) {
   cardStatusDropdown.append(cardStatusButton, cardStatusOptions);
 
   const statusOptions = [todoOption, inProgressOption, doneOption];
-  statusOptions.forEach((option) => {
-    option.addEventListener("click", () => {
-      const selectedStatus = option.dataset.status;
-      const now = new Date().toISOString();
 
-      saveTodoChange("edit", todo, {
+  statusOptions.forEach((option) => {
+    option.addEventListener("click", async () => {
+      const selectedStatus = option.dataset.status;
+
+      if (todo.status === selectedStatus) {
+        closeStatusDropdown(cardStatusDropdown);
+        return;
+      }
+
+      const saved = await saveTodoChange("status", todo, {
         status: selectedStatus,
-        completedAt: selectedStatus === "done" ? now : null,
       });
 
-      closeStatusDropdown(cardStatusDropdown);
+      if (saved) {
+        closeStatusDropdown(cardStatusDropdown);
+      }
     });
   });
 
@@ -224,7 +308,7 @@ function createTodoCard(todo) {
 
   card.append(cardBottom);
 
-  cardBottom.addEventListener("click", (event) => {
+  cardStatusButton.addEventListener("click", (event) => {
     // 상태 선택할때 드롭다운이 다시 열리지 않게
     if (cardStatusOptions.contains(event.target)) return;
 
@@ -234,72 +318,57 @@ function createTodoCard(todo) {
 
   return card;
 }
+// 이벤트 등록
+detailCloseButton.addEventListener("click", () => {
+  detailModal.classList.remove("is-open");
+  previousFocus?.focus();
+});
+
+detailModal.addEventListener("click", (event) => {
+  if (event.target === detailModal) {
+    detailModal.classList.remove("is-open");
+    previousFocus?.focus();
+  }
+});
 
 //삭제 확인 모달
-let selectedTodo = null;
-
-const deleteModal = document.querySelector(".modal-overlay");
-const deleteTaskTitle = document.querySelector("#delete-task-title");
-const deleteTaskInfo = document.querySelector("#delete-task-info");
-
-const detailDeleteButton = document.querySelector(".btn-delete");
 
 detailDeleteButton.addEventListener("click", () => {
   if (!selectedTodo) return;
 
-  const categoryText = {
-    design: "디자인 · 창작",
-    development: "개발 · 작업",
-    planning: "기획 · 계획",
-    study: "공부 · 자기계발",
-    health: "건강 · 자기관리",
-    life: "생활 · 집안일",
-    outing: "약속 · 외출",
-    other: "기타",
-  };
-
-  const statusText = {
-    todo: "진행 예정",
-    inProgress: "진행 중",
-    done: "완료",
-  };
-
   deleteTaskTitle.textContent = selectedTodo.title;
 
-  const category =
-    categoryText[selectedTodo.category] || selectedTodo.category || "기타";
+  const category = getCategoryText(selectedTodo.category);
 
   const status = statusText[selectedTodo.status] || selectedTodo.status;
 
   deleteTaskInfo.textContent = `${category} · ${status}`;
 
-  document.querySelector("#detail-modal").classList.remove("is-open");
+  detailModal.classList.remove("is-open");
 
   deleteModal.classList.add("is-open");
 });
 
-const deleteCancelButton = document.querySelector(".cancel-btn");
-
 deleteCancelButton.addEventListener("click", () => {
   deleteModal.classList.remove("is-open");
+  selectedTodo = null;
 });
 
-const deleteConfirmButton = document.querySelector(".delete-btn");
-
-deleteConfirmButton.addEventListener("click", () => {
+deleteConfirmButton.addEventListener("click", async () => {
   if (!selectedTodo) return;
+  const saved = await saveTodoChange("delete", selectedTodo);
 
-  saveTodoChange("delete", selectedTodo);
-
-  selectedTodo = null;
-
-  deleteModal.classList.remove("is-open");
-  document.querySelector("#detail-modal").classList.remove("is-open");
+  if (saved) {
+    selectedTodo = null;
+    deleteModal.classList.remove("is-open");
+    document.querySelector("#detail-modal").classList.remove("is-open");
+  }
 });
 
 deleteModal.addEventListener("click", (event) => {
   if (event.target === deleteModal) {
     deleteModal.classList.remove("is-open");
+    selectedTodo = null;
   }
 });
 
@@ -332,29 +401,6 @@ function update() {
   mobileCounts[1].textContent = progressCount;
   mobileCounts[2].textContent = doneCount;
 
-  //모바일 하단 문구
-  const kanbanCheck = document.querySelector(".kanban-check");
-
-  const mobileActiveTab = document.querySelector(".mobile-tab-btn.is-active");
-
-  const activeStatus = mobileActiveTab.dataset.status;
-  if (activeStatus === "todo") {
-    kanbanCheck.textContent =
-      todoCount === 0
-        ? "진행 예정 할 일을 등록해 주세요."
-        : `진행 예정 ${todoCount}개의 할 일을 모두 확인했어요.`;
-  } else if (activeStatus === "progress") {
-    kanbanCheck.textContent =
-      progressCount === 0
-        ? "진행 중 할 일을 등록해 주세요."
-        : `진행 중 ${progressCount}개의 할 일을 모두 확인했어요.`;
-  } else if (activeStatus === "done") {
-    kanbanCheck.textContent =
-      doneCount === 0
-        ? "완료된 할 일이 없습니다."
-        : `완료 ${doneCount}개의 할 일을 모두 확인했어요.`;
-  }
-
   const visibleTodos = getVisibleTodos(todos, options);
 
   const cardLists = {
@@ -363,12 +409,17 @@ function update() {
     done: document.querySelector(".state-done .card-list"),
   };
 
+  // 검색, 필터 결과
   Object.values(cardLists).forEach((list) => {
     list.innerHTML = "";
   });
 
   visibleTodos.forEach((todo) => {
-    cardLists[todo.status].appendChild(createTodoCard(todo));
+    const targetList = cardLists[todo.status];
+
+    if (targetList) {
+      targetList.appendChild(createTodoCard(todo));
+    }
   });
 
   Object.entries(cardLists).forEach(([status, list]) => {
@@ -387,4 +438,21 @@ function update() {
       list.appendChild(emptyMessage);
     }
   });
+
+  //모바일 하단 문구
+  const kanbanCheck = document.querySelector(".kanban-check");
+
+  const mobileActiveTab = document.querySelector(".mobile-tab-btn.is-active");
+
+  const activeStatus = mobileActiveTab?.dataset.status;
+
+  if (visibleTodos.length === 0) {
+    kanbanCheck.textContent = "검색 결과가 없습니다.";
+  } else if (activeStatus === "todo") {
+    kanbanCheck.textContent = `진행 예정 ${todoCount}개의 할 일을 모두 확인했어요.`;
+  } else if (activeStatus === "progress") {
+    kanbanCheck.textContent = `진행 중 ${progressCount}개의 할 일을 모두 확인했어요.`;
+  } else if (activeStatus === "done") {
+    kanbanCheck.textContent = `완료 ${doneCount}개의 할 일을 모두 확인했어요.`;
+  }
 }

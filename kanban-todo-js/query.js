@@ -52,6 +52,10 @@ function syncControls() {
       //입력중이 아닌 검색 창에도(pc/mobile) 현재 검색어를 채워넣어 pc와 모바일 동기화 시킴(pc에서 모바일로 화면이 바뀌어도 검색창에 그대로 남아있게 함)
     }
   });
+
+  [...categorySelects, ...prioritySelects, ...sortSelects].forEach((select) => {
+    select._syncCustom?.();
+  });
 }
 
 //필터검색영역 맨 밑에 요약 문구 (전체 카테고리 · 우선순위 전체 · 최근 등록순)
@@ -222,4 +226,147 @@ mobileTabButtons.forEach((button) => {
 
     update();
   });
+});
+
+//커스텀 드롭다운
+const customSelectClosers = [];
+
+function closeAllCustomSelects(except) {
+  customSelectClosers.forEach((close) => close !== except && close());
+}
+
+function enhanceSelect(select) {
+  const host = select.parentElement; // .category-select 등
+  const wrap = select.closest('[class$="wrap"]');
+  const label = wrap.querySelector("label");
+  if (!label.id) label.id = `${select.id}-label`;
+
+  //목록 데이터 만들기(optgroup 포함)
+  const items = [];
+  const list = document.createElement("ul");
+  list.className = "custom-select-list";
+  list.setAttribute("role", "listbox");
+  list.tabIndex = -1;
+
+  const addOption = (option) => {
+    const li = document.createElement("li");
+    li.setAttribute("role", "option");
+    li.textContent = option.textContent;
+    li.dataset.value = option.value;
+    list.appendChild(li);
+    items.push(li);
+  };
+
+  [...select.children].forEach((child) => {
+    if (child.tagName === "OPTGROUP") {
+      const groupLi = document.createElement("li");
+      groupLi.className = "group-label";
+      groupLi.setAttribute("role", "presentation");
+      groupLi.textContent = child.label;
+      list.appendChild(groupLi);
+      [...child.children].forEach(addOption);
+    } else {
+      addOption(child);
+    }
+  });
+
+  //트리거 버튼
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "custom-select-trigger";
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.setAttribute("aria-labelledby", label.id);
+
+  const root = document.createElement("div");
+  root.className = "custom-select";
+  root.append(trigger, list);
+
+  select.classList.add("is-enhanced");
+  host.appendChild(root);
+
+  let activeIndex = -1;
+
+  const setActive = (index) => {
+    items.forEach((li) => li.classList.remove("active"));
+    activeIndex = index;
+    if (items[index]) {
+      items[index].classList.add("active");
+      items[index].scrollIntoView({ block: "nearest" });
+    }
+  };
+
+  const refresh = () => {
+    const selectedValue = select.value;
+    items.forEach((li) => {
+      li.setAttribute(
+        "aria-selected",
+        String(li.dataset.value === selectedValue),
+      );
+    });
+    trigger.textContent =
+      select.options[select.selectedIndex]?.textContent ?? "";
+  };
+
+  const open = () => {
+    closeAllCustomSelects(close);
+    root.classList.add("open");
+    trigger.setAttribute("aria-expanded", "true");
+    setActive(items.findIndex((li) => li.dataset.value === select.value));
+  };
+
+  function close() {
+    root.classList.remove("open");
+    trigger.setAttribute("aria-expanded", "false");
+    items.forEach((li) => li.classList.remove("active"));
+  }
+  customSelectClosers.push(close);
+
+  const choose = (li) => {
+    select.value = li.dataset.value;
+    // 기존 change 리스너(setViewOptions) 그대로 동작
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    refresh();
+    close();
+    trigger.focus();
+  };
+
+  trigger.addEventListener("click", () => {
+    root.classList.contains("open") ? close() : open();
+  });
+
+  items.forEach((li, i) => {
+    li.addEventListener("click", () => choose(li));
+    li.addEventListener("mouseenter", () => setActive(i));
+  });
+
+  //키보드 조작
+  trigger.addEventListener("keydown", (e) => {
+    const isOpen = root.classList.contains("open");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!isOpen) return open();
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      setActive((activeIndex + step + items.length) % items.length);
+    } else if ((e.key === "Enter" || e.key === " ") && isOpen) {
+      e.preventDefault();
+      if (items[activeIndex]) choose(items[activeIndex]);
+    } else if (e.key === "Escape" && isOpen) {
+      close();
+    } else if (e.key === "Tab") {
+      close();
+    }
+  });
+
+  select._syncCustom = refresh;
+  refresh();
+}
+
+document
+  .querySelectorAll(".todo-category, .todo-priority, .todo-sort")
+  .forEach(enhanceSelect);
+
+//바깥 클릭 시 닫기
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".custom-select")) closeAllCustomSelects();
 });
