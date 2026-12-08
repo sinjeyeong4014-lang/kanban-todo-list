@@ -248,7 +248,7 @@
             type="button"
             aria-label="할 일 추가 버튼"
           >
-            <div class="add-button-innerDiv">
+            <span class="add-button-innerDiv">
               <svg
                 class="add-icon"
                 aria-hidden="true"
@@ -279,7 +279,7 @@
                 </defs>
               </svg>
               <span class="add-message">할 일 추가</span>
-            </div>
+            </span>
           </button>
         </div>
         <div class="pc-second-line">
@@ -400,7 +400,7 @@
             form="m-todo-search-form"
             aria-label="검색하기 버튼"
           >
-            <p class="search-button-message">검색하기</p>
+            <span class="search-button-message">검색하기</span>
           </button>
         </div>
         <div class="filter-area">
@@ -475,7 +475,7 @@
           type="button"
           aria-label="할 일 추가 버튼"
         >
-          <div class="add-button-innerDiv">
+          <span class="add-button-innerDiv">
             <svg
               class="add-icon"
               aria-hidden="true"
@@ -506,7 +506,7 @@
               </defs>
             </svg>
             <p class="add-message">할 일 추가</p>
-          </div>
+          </span>
         </button>
         <div class="third-line">
           <span>전체 카테고리</span>
@@ -529,6 +529,7 @@
         <div class="mobile-tabs" role="tablist" aria-label="할 일 상태 필터">
           <button
             type="button"
+            role="tab"
             class="mobile-tab-btn is-active"
             data-status="todo"
             aria-selected="true"
@@ -538,6 +539,7 @@
           </button>
           <button
             type="button"
+            role="tab"
             class="mobile-tab-btn"
             data-status="progress"
             aria-selected="false"
@@ -547,6 +549,7 @@
           </button>
           <button
             type="button"
+            role="tab"
             class="mobile-tab-btn"
             data-status="done"
             aria-selected="false"
@@ -806,24 +809,24 @@
           <h3 id="detail-title"></h3>
           <p id="detail-description"></p>
         </article>
-        <dl class="meta-list">
+        <div class="meta-list">
           <div class="meta-row">
-            <div class="meta-item">
+            <dl class="meta-item">
               <dt>카테고리</dt>
               <dd id="detail-category"></dd>
-            </div>
+            </dl>
           </div>
           <div class="meta-row">
-            <div class="meta-item">
+            <dl class="meta-item">
               <dt>등록일</dt>
               <dd id="detail-created-at">2025.06.16 09:30</dd>
-            </div>
-            <div class="meta-item">
+            </dl>
+            <dl class="meta-item">
               <dt>완료일</dt>
               <dd id="detail-completed-at">—</dd>
-            </div>
+            </dl>
           </div>
-        </dl>
+        </div>
         <div class="detail-actions">
           <button type="button" class="btn-close">닫기</button>
           <button type="button" class="btn-delete">삭제</button>
