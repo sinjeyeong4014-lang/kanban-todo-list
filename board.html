@@ -16,7 +16,11 @@
   <body>
     <header class="todo-header">
       <h1 class="title">TODO LIST</h1>
-      <p class="subtitle"><span id="user-name"></span> 님의 Todos</p>
+      <p class="subtitle">
+        <span id="user-name"></span>
+        <span class="desktop-subtitle"> 님의 Todos</span>
+        <span class="mobile-subtitle">님</span>
+      </p>
     </header>
     <main>
       <section class="dash-name">
@@ -237,7 +241,7 @@
             form="todo-search-form"
             aria-label="검색하기 버튼"
           >
-            <p class="search-button-message">검색하기</p>
+            <span class="search-button-message">검색하기</span>
           </button>
           <button
             class="todo-add-button"
@@ -274,7 +278,7 @@
                   />
                 </defs>
               </svg>
-              <p class="add-message">할 일 추가</p>
+              <span class="add-message">할 일 추가</span>
             </div>
           </button>
         </div>
@@ -300,8 +304,8 @@
                 <optgroup label="일상 · 라이프">
                   <option value="life">생활 · 집안일</option>
                   <option value="outing">약속 · 외출</option>
-                  <option value="other">기타</option>
                 </optgroup>
+                <option value="other">기타</option>
               </select>
             </div>
           </div>
@@ -358,11 +362,11 @@
           </button>
         </div>
         <div class="third-line">
-          <p>전체 카테고리</p>
-          <p>·</p>
-          <p>우선순위 전체</p>
-          <p>·</p>
-          <p>최근 등록순</p>
+          <span>전체 카테고리</span>
+          <span aria-hidden="true">·</span>
+          <span>우선순위 전체</span>
+          <span aria-hidden="true">·</span>
+          <span>최근 등록순</span>
         </div>
       </section>
       <section class="todo-search-add-filter-mobile">
@@ -422,8 +426,8 @@
                   <optgroup label="일상 · 라이프">
                     <option value="life">생활 · 집안일</option>
                     <option value="outing">약속 · 외출</option>
-                    <option value="other">기타</option>
                   </optgroup>
+                  <option value="other">기타</option>
                 </select>
               </div>
             </div>
@@ -505,11 +509,11 @@
           </div>
         </button>
         <div class="third-line">
-          <p>전체 카테고리</p>
+          <span>전체 카테고리</span>
           <span aria-hidden="true">·</span>
-          <p>우선순위 전체</p>
+          <span>우선순위 전체</span>
           <span aria-hidden="true">·</span>
-          <p>최근 등록순</p>
+          <span>최근 등록순</span>
         </div>
       </section>
       <section id="kanban-board">
@@ -558,25 +562,27 @@
               <span class="state-count">0</span>
             </div>
             <span class="state-description">TO DO</span>
-            <div class="card-list"></div>
-            <div class="add-container">
-              <button type="button" data-status="todo" class="todo-add">
-                <svg
-                  width="8"
-                  height="8"
-                  viewBox="0 0 8 8"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    fill="#245DCC"
-                  />
-                </svg>
-                할 일 추가
-              </button>
+            <div class="card-box">
+              <div class="card-list"></div>
+              <div class="add-container">
+                <button type="button" data-status="todo" class="todo-add">
+                  <svg
+                    width="8"
+                    height="8"
+                    viewBox="0 0 8 8"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      fill="#245DCC"
+                    />
+                  </svg>
+                  할 일 추가
+                </button>
+              </div>
             </div>
           </div>
           <div class="state-in-progress">
@@ -585,25 +591,27 @@
               <span class="state-count">0</span>
             </div>
             <span class="state-description">IN PROGRESS</span>
-            <div class="card-list"></div>
-            <div class="add-container">
-              <button type="button" data-status="inProgress" class="todo-add">
-                <svg
-                  width="8"
-                  height="8"
-                  viewBox="0 0 8 8"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    fill="#245DCC"
-                  />
-                </svg>
-                할 일 추가
-              </button>
+            <div class="card-box">
+              <div class="card-list"></div>
+              <div class="add-container">
+                <button type="button" data-status="inProgress" class="todo-add">
+                  <svg
+                    width="8"
+                    height="8"
+                    viewBox="0 0 8 8"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      fill="#245DCC"
+                    />
+                  </svg>
+                  할 일 추가
+                </button>
+              </div>
             </div>
           </div>
           <div class="state-done">
@@ -612,25 +620,27 @@
               <span class="state-count">0</span>
             </div>
             <span class="state-description">DONE</span>
-            <div class="card-list"></div>
-            <div class="add-container">
-              <button type="button" data-status="done" class="todo-add">
-                <svg
-                  width="8"
-                  height="8"
-                  viewBox="0 0 8 8"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    fill="#245DCC"
-                  />
-                </svg>
-                할 일 추가
-              </button>
+            <div class="card-box">
+              <div class="card-list"></div>
+              <div class="add-container">
+                <button type="button" data-status="done" class="todo-add">
+                  <svg
+                    width="8"
+                    height="8"
+                    viewBox="0 0 8 8"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M4 0C4.13261 0 4.25979 0.0526785 4.35355 0.146447C4.44732 0.240215 4.5 0.367392 4.5 0.5V3.5H7.5C7.63261 3.5 7.75979 3.55268 7.85355 3.64645C7.94732 3.74021 8 3.86739 8 4C8 4.13261 7.94732 4.25979 7.85355 4.35355C7.75979 4.44732 7.63261 4.5 7.5 4.5H4.5V7.5C4.5 7.63261 4.44732 7.75979 4.35355 7.85355C4.25979 7.94732 4.13261 8 4 8C3.86739 8 3.74021 7.94732 3.64645 7.85355C3.55268 7.75979 3.5 7.63261 3.5 7.5V4.5H0.5C0.367392 4.5 0.240215 4.44732 0.146447 4.35355C0.0526785 4.25979 0 4.13261 0 4C0 3.86739 0.0526785 3.74021 0.146447 3.64645C0.240215 3.55268 0.367392 3.5 0.5 3.5H3.5V0.5C3.5 0.367392 3.55268 0.240215 3.64645 0.146447C3.74021 0.0526785 3.86739 0 4 0Z"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      fill="#245DCC"
+                    />
+                  </svg>
+                  할 일 추가
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -648,8 +658,8 @@
           <div class="modal-header-left">
             <h2 id="modal-title">새 할 일 등록</h2>
             <div class="modal-badges">
-              <div id="modal-status" class="status-badges"></div>
-              <div id="modal-priority" class="priority-badges"></div>
+              <div id="form-modal-status" class="status-badges"></div>
+              <div id="form-modal-priority" class="priority-badges"></div>
             </div>
           </div>
         </div>
@@ -682,7 +692,6 @@
             <textarea
               id="label-text"
               name="label-text"
-              type="text"
               maxlength="500"
               placeholder="작업에 필요한 내용을 자유롭게 입력하세요"
               rows="4"
@@ -706,8 +715,8 @@
                   <optgroup label="일상 · 라이프">
                     <option value="life">생활 · 집안일</option>
                     <option value="outing">약속 · 외출</option>
-                    <option value="other">기타</option>
                   </optgroup>
+                  <option value="other">기타</option>
                 </select>
               </div>
             </div>
@@ -733,11 +742,17 @@
         </div>
       </div>
     </section>
-    <section id="detail-modal" class="detail-modal">
+    <section
+      id="detail-modal"
+      class="detail-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-modal-title"
+    >
       <div class="task-detail">
         <div class="detail-header">
           <div class="title-wrap">
-            <h2>할 일 상세</h2>
+            <h2 id="detail-modal-title">할 일 상세</h2>
             <div class="modal-badges">
               <div id="modal-status" class="status-badges">
                 <svg

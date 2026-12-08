@@ -5,10 +5,10 @@ function createTodo(list, todo) {
   const now = new Date().toISOString();
 
   return {
-    id: nextId,
     ...todo,
+    id: nextId,
     createdAt: now,
-    updatedAt: now,
+    updatedAt: null,
     completedAt: todo.status === "done" ? now : null,
   };
 }
@@ -45,6 +45,16 @@ function updateExistingTodo(list, action, todo, changes) {
       ...changes,
       updatedAt: new Date().toISOString(),
     };
+  } else if (action === "status") {
+    const now = new Date().toISOString();
+
+    list[index] = {
+      ...current,
+      status: changes.status,
+      updatedAt: now,
+      completedAt:
+        changes.status === "done" ? current.completedAt || now : null,
+    };
   }
 }
 
@@ -60,7 +70,11 @@ async function saveTodoChange(action, todo, changes) {
       if (message) return message;
     }
 
-    saveTodos(list);
+    const saved = saveTodos(list);
+
+    if (!saved) {
+      throw new Error("할 일 데이터를 저장하지 못했습니다.");
+    }
   }
 
   // 동시에 저장하면 한쪽이 끝날때까지 기다리기
@@ -82,5 +96,6 @@ async function saveTodoChange(action, todo, changes) {
     alert(message);
     return false;
   }
+
   return true;
 }

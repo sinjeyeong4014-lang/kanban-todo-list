@@ -27,3 +27,9 @@ startButton.addEventListener("click", () => {
 nameInput.addEventListener("input", () => {
   nameInput.placeholder = defaultplaceholder;
 });
+
+nameInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    startButton.click();
+  }
+});
