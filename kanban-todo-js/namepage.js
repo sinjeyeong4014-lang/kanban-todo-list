@@ -21,7 +21,7 @@ startButton.addEventListener("click", () => {
 
   localStorage.setItem("userName", userName);
 
-  window.location.href = "./index.html";
+  window.location.href = "./board.html";
 });
 
 nameInput.addEventListener("input", () => {
