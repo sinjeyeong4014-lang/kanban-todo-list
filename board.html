@@ -505,7 +505,7 @@
                 />
               </defs>
             </svg>
-            <p class="add-message">할 일 추가</p>
+            <span class="add-message">할 일 추가</span>
           </span>
         </button>
         <div class="third-line">
@@ -530,6 +530,8 @@
           <button
             type="button"
             role="tab"
+            id="tab-todo"
+            aria-controls="panel-todo"
             class="mobile-tab-btn is-active"
             data-status="todo"
             aria-selected="true"
@@ -540,6 +542,8 @@
           <button
             type="button"
             role="tab"
+            id="tab-progress"
+            aria-controls="panel-progress"
             class="mobile-tab-btn"
             data-status="progress"
             aria-selected="false"
@@ -550,6 +554,8 @@
           <button
             type="button"
             role="tab"
+            id="tab-done"
+            aria-controls="panel-done"
             class="mobile-tab-btn"
             data-status="done"
             aria-selected="false"
