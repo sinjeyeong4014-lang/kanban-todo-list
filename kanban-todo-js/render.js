@@ -1,3 +1,14 @@
+//날짜 표시 형식
+function formatDate(dateString) {
+  if (!dateString) return "-";
+
+  const date = new Date(dateString);
+
+  if (Number.isNaN(date.getTime())) return "-";
+
+  return date.toLocaleDateString("ko-KR");
+}
+
 //카드 추가
 function createTodoCard(todo) {
   const card = document.createElement("article");
@@ -13,39 +24,114 @@ function createTodoCard(todo) {
 
   const cardCategory = document.createElement("span");
   cardCategory.className = "todo-card-category";
-  cardCategory.textContent = todo.category;
 
   const cardPriority = document.createElement("span");
   cardPriority.className = "todo-card-priority";
-  cardPriority.textContent = todo.priority;
+
+  const categoryText = {
+    design: "디자인 · 창작",
+    development: "개발 · 작업",
+    planning: "기획 · 계획",
+    study: "공부 · 자기계발",
+    health: "건강 · 자기관리",
+    life: "생활 · 집안일",
+    outing: "약속 · 외출",
+    other: "기타",
+  };
+  const priorityText = {
+    low: "낮음",
+    medium: "중간",
+    high: "높음",
+  };
+
+  cardCategory.textContent = categoryText[todo.category];
+  cardPriority.textContent = priorityText[todo.priority];
 
   const cardDeleteButton = document.createElement("button");
   cardDeleteButton.className = "todo-card-delete";
   cardDeleteButton.textContent = "삭제";
 
+  cardDeleteButton.addEventListener("click", () => {
+    todos = todos.filter((item) => item.id !== todo.id);
+
+    saveTodos(todos);
+
+    update();
+  });
+
   cardBadges.append(cardCategory, cardPriority);
   cardTop.append(cardBadges, cardDeleteButton);
   card.append(cardTop);
 
+  const cardContent = document.createElement("div");
+  cardContent.className = "todo-card-content";
+
   const cardTitle = document.createElement("h3");
   cardTitle.className = "todo-card-title";
   cardTitle.textContent = todo.title;
-
-  card.append(cardTitle);
 
   const cardDates = document.createElement("div");
   cardDates.className = "todo-card-dates";
 
   const cardCreatedAt = document.createElement("p");
   cardCreatedAt.className = "todo-card-createdAt";
-  cardCreatedAt.textContent = `등록일 ${todo.createdAt}`;
+  cardCreatedAt.textContent = `등록일 ${formatDate(todo.createdAt)}`;
 
   const cardCompletedAt = document.createElement("p");
   cardCompletedAt.className = "todo-card-completedAt";
-  cardCompletedAt.textContent = `완료일 ${todo.completedAt || "-"}`;
+  cardCompletedAt.textContent = `완료일 ${formatDate(todo.completedAt)}`;
 
   cardDates.append(cardCreatedAt, cardCompletedAt);
-  card.append(cardDates);
+
+  cardContent.append(cardTitle, cardDates);
+
+  card.append(cardContent);
+
+  cardContent.addEventListener("click", () => {
+    selectedTodo = todo;
+    const detailModal = document.querySelector("#detail-modal");
+    const detailCloseButton = document.querySelector(".btn-close");
+
+    const detailTitle = document.querySelector("#detail-title");
+    const detailDescription = document.querySelector("#detail-description");
+    const detailCategory = document.querySelector("#detail-category");
+    const modalStatus = document.querySelector("#modal-status");
+    const modalStatusText = document.querySelector("#modal-status-text");
+    const modalPriorityText = document.querySelector("#modal-priority-text");
+    const detailCreatedAt = document.querySelector("#detail-created-at");
+    const detailCompletedAt = document.querySelector("#detail-completed-at");
+
+    detailCloseButton.addEventListener("click", () => {
+      detailModal.classList.remove("is-open");
+    });
+
+    detailTitle.textContent = todo.title;
+    detailDescription.textContent = todo.description;
+    detailCreatedAt.textContent = formatDate(todo.createdAt);
+    detailCompletedAt.textContent = formatDate(todo.completedAt);
+
+    detailCategory.textContent = categoryText[todo.category] || "기타";
+
+    const statusText = {
+      todo: "진행 예정",
+      inProgress: "진행 중",
+      done: "완료",
+    };
+    modalStatusText.textContent = statusText[todo.status] || todo.status;
+
+    modalPriorityText.textContent =
+      priorityText[todo.priority] || todo.priority;
+
+    detailModal.classList.add("is-open");
+  });
+
+  const detailModal = document.querySelector("#detail-modal");
+
+  detailModal.addEventListener("click", (event) => {
+    if (event.target === detailModal) {
+      detailModal.classList.remove("is-open");
+    }
+  });
 
   const cardBottom = document.createElement("div");
   cardBottom.className = "todo-card-bottom";
@@ -105,10 +191,15 @@ function createTodoCard(todo) {
   statusOptions.forEach((option) => {
     option.addEventListener("click", () => {
       const selectedStatus = option.dataset.status;
+      const now = new Date().toISOString();
 
       todo.status = selectedStatus;
+      todo.updatedAt = now;
+      todo.completedAt = selectedStatus === "done" ? now : null;
 
-      cardStatus.textContent = statusText[selectedStatus];
+      saveTodos(todos);
+
+      update();
 
       cardStatusDropdown.classList.remove("is-open");
     });
@@ -123,4 +214,162 @@ function createTodoCard(todo) {
   });
 
   return card;
+}
+
+//삭제 확인 모달
+let selectedTodo = null;
+
+const deleteModal = document.querySelector(".modal-overlay");
+const deleteTaskTitle = document.querySelector("#delete-task-title");
+const deleteTaskInfo = document.querySelector("#delete-task-info");
+
+const detailDeleteButton = document.querySelector(".btn-delete");
+
+detailDeleteButton.addEventListener("click", () => {
+  if (!selectedTodo) return;
+
+  const categoryText = {
+    design: "디자인 · 창작",
+    development: "개발 · 작업",
+    planning: "기획 · 계획",
+    study: "공부 · 자기계발",
+    health: "건강 · 자기관리",
+    life: "생활 · 집안일",
+    outing: "약속 · 외출",
+    other: "기타",
+  };
+
+  const statusText = {
+    todo: "진행 예정",
+    inProgress: "진행 중",
+    done: "완료",
+  };
+
+  deleteTaskTitle.textContent = selectedTodo.title;
+
+  const category =
+    categoryText[selectedTodo.category] || selectedTodo.category || "기타";
+
+  const status = statusText[selectedTodo.status] || selectedTodo.status;
+
+  deleteTaskInfo.textContent = `${category} · ${status}`;
+
+  document.querySelector("#detail-modal").classList.remove("is-open");
+
+  deleteModal.classList.add("is-open");
+});
+
+const deleteCancelButton = document.querySelector(".cancel-btn");
+
+deleteCancelButton.addEventListener("click", () => {
+  deleteModal.classList.remove("is-open");
+});
+
+const deleteConfirmButton = document.querySelector(".delete-btn");
+
+deleteConfirmButton.addEventListener("click", () => {
+  if (!selectedTodo) return;
+
+  todos = todos.filter((todo) => todo.id !== selectedTodo.id);
+
+  saveTodos(todos);
+
+  selectedTodo = null;
+
+  deleteModal.classList.remove("is-open");
+  document.querySelector("#detail-modal").classList.remove("is-open");
+
+  update();
+});
+
+deleteModal.addEventListener("click", (event) => {
+  if (event.target === deleteModal) {
+    deleteModal.classList.remove("is-open");
+  }
+});
+
+//검색, 필터 결과에 따라 카드 목록 다시 그리기
+function update() {
+  const options = getViewOptions();
+
+  const totalCount = document.querySelector(".total-count");
+  totalCount.textContent = `총 ${todos.length}개의 할 일`;
+
+  const todoCount = todos.filter((todo) => todo.status === "todo").length;
+
+  const progressCount = todos.filter(
+    (todo) => todo.status === "inProgress",
+  ).length;
+
+  const doneCount = todos.filter((todo) => todo.status === "done").length;
+
+  syncDashboardWithTodos(todos);
+
+  document.querySelector(".state-todo .state-count").textContent = todoCount;
+  document.querySelector(".state-in-progress .state-count").textContent =
+    progressCount;
+  document.querySelector(".state-done .state-count").textContent = doneCount;
+
+  //모바일 탭별 숫자
+  const mobileCounts = document.querySelectorAll(".mobile-count");
+
+  mobileCounts[0].textContent = todoCount;
+  mobileCounts[1].textContent = progressCount;
+  mobileCounts[2].textContent = doneCount;
+
+  //모바일 하단 문구
+  const kanbanCheck = document.querySelector(".kanban-check");
+
+  const mobileActiveTab = document.querySelector(".mobile-tab-btn.is-active");
+
+  const activeStatus = mobileActiveTab.dataset.status;
+  if (activeStatus === "todo") {
+    kanbanCheck.textContent =
+      todoCount === 0
+        ? "진행 예정 할 일을 등록해 주세요."
+        : `진행 예정 ${todoCount}개의 할 일을 모두 확인했어요.`;
+  } else if (activeStatus === "progress") {
+    kanbanCheck.textContent =
+      progressCount === 0
+        ? "진행 중 할 일을 등록해 주세요."
+        : `진행 중 ${progressCount}개의 할 일을 모두 확인했어요.`;
+  } else if (activeStatus === "done") {
+    kanbanCheck.textContent =
+      doneCount === 0
+        ? "완료된 할 일이 없습니다."
+        : `완료 ${doneCount}개의 할 일을 모두 확인했어요.`;
+  }
+
+  const visibleTodos = getVisibleTodos(todos, options);
+
+  const cardLists = {
+    todo: document.querySelector(".state-todo .card-list"),
+    inProgress: document.querySelector(".state-in-progress .card-list"),
+    done: document.querySelector(".state-done .card-list"),
+  };
+
+  Object.values(cardLists).forEach((list) => {
+    list.innerHTML = "";
+  });
+
+  visibleTodos.forEach((todo) => {
+    cardLists[todo.status].appendChild(createTodoCard(todo));
+  });
+
+  Object.entries(cardLists).forEach(([status, list]) => {
+    if (list.children.length === 0) {
+      const emptyMessage = document.createElement("p");
+
+      const messageText = {
+        todo: "진행 예정인 할 일이 없습니다. 새로운 할 일을 추가해 보세요.",
+        inProgress: "진행 중인 할 일이 없습니다. 할 일을 시작해 보세요.",
+        done: "완료한 할 일이 없습니다. 하나씩 완료해 보세요.",
+      };
+
+      emptyMessage.className = "empty-message";
+      emptyMessage.textContent = messageText[status];
+
+      list.appendChild(emptyMessage);
+    }
+  });
 }

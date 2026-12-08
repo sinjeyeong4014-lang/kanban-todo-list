@@ -45,7 +45,7 @@ header p {
   align-items: center;
   justify-content: center;
 }
-#page-title h3 {
+#page-title h2 {
   font-size: 57px;
   color: #314884;
 }
@@ -167,7 +167,7 @@ header p {
   #page-title {
     margin-top: 40px;
   }
-  #page-title h3 {
+  #page-title h2 {
     font-size: 44px;
     text-align: center;
   }
@@ -221,7 +221,7 @@ header p {
     margin-left: 24px;
     margin-right: 24px;
   }
-  #page-title h3 {
+  #page-title h2 {
     font-size: 34px;
   }
   #page-title > p {
